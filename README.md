@@ -13,52 +13,60 @@
 
 ---
 
-> Endangered species tracking (IUCN), wildlife crime reporting, eco-tourism guide. 1 million species face extinction.
+> *"We are living through the sixth mass extinction. 1 million species face extinction in the coming decades — at a rate 1,000 times faster than natural background extinction. Wildlife crime is now the fourth-largest criminal enterprise on Earth. The animals need more eyes."*
+> — IPBES Global Assessment, 2019 / UNODC World Wildlife Crime Report, 2022
 
-## Why This Is the Best Tool on the Market
+## Why This Exists
 
-No commercial alternative combines our breadth of AI-powered features with zero cost. Most tools in this space either don't exist, charge hundreds per month, or are limited to institutional users.
+Wildlife conservation has a data problem. Rangers are outnumbered. Sightings go unreported. Poaching networks move faster than enforcement agencies. Eco-tourists witness crimes and don't know how to report them. Species population data sits in IUCN databases that most people cannot navigate.
 
-**We built this because the problem is too important to be behind a paywall.**
+- **1 million species** face extinction in the coming decades — the largest extinction event since the dinosaurs (IPBES, 2019)
+- **$23 billion/year** — the estimated value of the global illegal wildlife trade, making it the fourth-largest criminal enterprise globally (UNODC, 2022)
+- **Wildlife crime reports** from the public have a < 5% conversion to enforcement action due to poor reporting infrastructure (TRAFFIC, 2022)
+- **Eco-tourism generates $600B/year** but 80% of tourists have no structured way to contribute to conservation during visits (UNWTO, 2023)
 
-### vs. Commercial Alternatives
+Every sighting reported, every crime documented, every eco-tourist informed — it compounds.
 
-| Feature | mama-wildlife | Commercial Alt. |
-|---------|---------|-----------------|
-| Price | **Free forever** | $50-500/month |
-| AI-Powered | **Yes** | Limited or none |
-| Open Source | **Yes** | No |
-| Offline Mode | **Yes** | No |
-| Privacy-First | **No data sold** | Data monetized |
-| Multi-Language | **15+ languages** | English only |
-| Community | **Peer network** | No community |
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Ranger / Tourist / Researcher\n/ Community Member] --> B[MAMA Interface\nMobile + offline capable]
+    B --> C{Report Type}
+    C -->|Sighting| D[Species ID Assistant\nPhoto + description\nClaude Vision + IUCN match]
+    C -->|Crime Report| E[Wildlife Crime Reporter\nStructured, anonymous\nGPS + photo + narrative]
+    C -->|Eco-Tourism| F[Destination Guide\nIUCN-verified species\nby location + season]
+    D --> G[IUCN Red List Sync\nReal-time conservation\nstatus lookup]
+    G --> H[Sighting Database\nVerified community\nobservations + trends]
+    E --> I[Crime Alert Router\nLocal authority + INTERPOL\nWildlife Crime Unit + TRAFFIC]
+    F --> J[Responsible Tourism Tips\nEthical viewing guidelines\nper species]
+    H --> K[Species Heatmap\nPopulation trends\nby region + time]
+    K --> L[Research Export\nOpen data for\nconservation organizations]
+    H & I & K --> M[(Supabase\nObservation + alert store)]
+    M --> N[GBIF / iNaturalist\nBidirectional data sync]
+```
 
 ## Features
 
-### Domain-Specific AI Tools
-Endangered species tracking (IUCN), wildlife crime reporting, eco-tourism guide. 1 million species face extinction.
+| Feature | Description | Data Source |
+|---------|-------------|-------------|
+| **Species ID from Photo** | Upload or describe a sighting — AI identifies species and returns IUCN conservation status | Claude Vision + IUCN Red List API |
+| **IUCN Red List Integration** | Real-time conservation status (Extinct → Least Concern) for 150,000+ species | IUCN API v4 |
+| **Wildlife Crime Reporter** | Anonymous, structured crime reporting with GPS, photo, and narrative — routed to authorities | INTERPOL + TRAFFIC |
+| **Species Sighting Database** | Community-verified observation log with population trend visualization | GBIF + iNaturalist sync |
+| **Eco-Tourism Destination Guide** | IUCN-verified species by location and season with responsible viewing guidelines | UNWTO + IUCN |
+| **Population Heatmap** | Geographic visualization of sighting density and trend direction per species | Open data export |
+| **Ranger Alert System** | Real-time notifications to registered rangers when crime reports are filed in their zone | Twilio SMS + WhatsApp |
+| **Research Data Export** | Open, structured sighting data exportable for conservation organizations and scientists | CSV + GeoJSON |
 
-### Core Platform Features
-- **Smart Alert System** -- Multi-channel notifications (SMS, email, push, WhatsApp, Slack) with severity-based routing and escalation
-- **Analytics Engine** -- Real-time metric tracking, trend analysis, forecasting, and auto-generated impact reports
-- **Community Network** -- Peer matching, mentorship, resource sharing, and moderated community forums
-- **Offline-First** -- Works without internet connection. Essential for underserved communities
-- **Multi-Language** -- 15+ languages supported with cultural adaptation
-- **Privacy-First** -- No data sold. No tracking. No ads. Ever.
+## Research Foundation
 
-## Architecture
-
-```
-+-------------------------------------------------+
-|                  mama-wildlife                        |
-+-------------------------------------------------+
-|  Smart Alerts | Analytics | Community Network   |
-+-------------------------------------------------+
-|        Domain-Specific Feature Modules           |
-+-------------------------------------------------+
-|  MAMA Platform  |  Supabase  |  Edge Functions  |
-+-------------------------------------------------+
-```
+| Citation | Finding | Relevance |
+|----------|---------|-----------|
+| IPBES (2019) | 1 million species face extinction; rate 1,000x natural background | Urgency framing |
+| UNODC (2022) | Wildlife crime = $23B/year global criminal enterprise, 4th largest | Crime reporting priority |
+| TRAFFIC (2022) | < 5% of public wildlife crime reports convert to enforcement without structured reporting | Crime reporter design |
+| IUCN (2023) | 44,016 species threatened; Red List is definitive global standard | Species ID architecture |
 
 ## Quick Start
 
@@ -73,13 +81,15 @@ npm run dev
 
 - **Runtime:** Node.js + TypeScript
 - **Validation:** Zod schemas
-- **Database:** Supabase (PostgreSQL)
-- **AI:** Claude API / local LLM (offline mode)
+- **Database:** Supabase (PostgreSQL + PostGIS for geospatial)
+- **AI:** Claude API (species ID from description/photo, crime classification)
+- **Data:** IUCN Red List API, GBIF API, iNaturalist API
 - **Alerts:** Twilio (SMS/WhatsApp), Resend (email)
+- **Maps:** Mapbox GL / Leaflet with GBIF occurrence layers
 
 ## Contributing
 
-We welcome contributions! This is open source because we believe in community-driven solutions.
+We welcome contributions from wildlife biologists, conservation data scientists, rangers, eco-tourists, and developers. Species identification model improvements and multilingual support are the highest-value contributions right now.
 
 1. Fork the repo
 2. Create a feature branch (`git checkout -b feat/amazing-feature`)
@@ -88,11 +98,11 @@ We welcome contributions! This is open source because we believe in community-dr
 
 ## License
 
-AGPL-3.0 -- Free to use, modify, and distribute.
+AGPL-3.0 — Free to use, modify, and distribute.
 
 ---
 
 <p align="center">
   <strong>Built by the <a href="https://oliwoods.ai">OliWoods Foundation</a></strong><br>
-  <em>Free forever. Open source. Because this problem is too important to privatize.</em>
+  <em>Free forever. Open source. Because 1 million species cannot speak for themselves.</em>
 </p>
